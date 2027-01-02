@@ -1,0 +1,62 @@
+version: 2
+
+updates:
+  # Backend
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      go-non-major:
+        update-types:
+          - minor
+          - patch
+
+  # Frontend (pnpm is handled by the npm ecosystem)
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: saturday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      frontend-non-major:
+        update-types:
+          - minor
+          - patch
+
+  # Base images in Dockerfile and Dockerfile.s6
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      docker-non-major:
+        update-types:
+          - minor
+          - patch
+
+  # Actions used in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions-non-major:
+        update-types:
+          - minor
+          - patch
